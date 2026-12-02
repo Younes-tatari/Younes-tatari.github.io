@@ -93,7 +93,7 @@
         '<div style="flex:3 1 0">' +
           '<div class="hero-card">' +
             '<h1 style="font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 0px; color: white;">Younes Tatari</h1>' +
-            '<h3 style="color: #63b3ed; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 400; margin-top: 5px; margin-bottom: 20px;">' +
+            '<h3 style="color: #63b3ed; font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 700; font-style: italic; margin-top: 5px; margin-bottom: 20px;">' +
               '<span class="hero-red">I simulate Fluid Flow.</span>' +
               '<span class="hero-red">But, </span>' +
               '<span class="hero-red" style="margin-top: 4px;">With Agentic AI, I engineer what comes next!!</span></h3>' +
@@ -219,7 +219,7 @@
         "Applied Proper Orthogonal Decomposition (POD) and Gaussian Process Regression (GPR) for rapid predictions."
       ]) + "<hr>" +
       entry("Graduate Research Assistant", "Scientific Computing and Imaging Institute, University of Utah | Salt Lake City, UT, USA", "Aug 2023 – Present", [
-        "Novel microcatheter design for embolization (*Provisional Patent*).",
+        "Novel microcatheter design for embolization (*Patent: Int. Pat. App. No. PCT/US2026/053979*).",
         "CFD-DEM four-way fluid-particle coupling in patient-specific vascular networks.",
         "Patient Specific Modeling of Hemodynamics During Splenic Artery Embolization.",
         "Developed data-driven and ML to generate interpretable predictive models for fracture sealing based on CFD-DEM simulation data in geothermal systems",
@@ -338,23 +338,22 @@
     { title: "Python Logic & Flow", issuer: "", kind: "Certificate of Completion", date: "September 2026",
       image: "assets/certificates/python-logic-flow.jpg", link: "" }
   ];
-  // TODO: fill in "number" and replace "image" with the catheter figure from the paper
   var patents = [
     { title: "Dual-Lumen Microcatheter for Minimizing Particle Reflux During Embolization",
-      kind: "U.S. Provisional Patent Application", number: "",
+      kind: "International Patent Application (PCT)", number: "PCT/US2026/053979", filed: "3 Nov 2026",
       image: "assets/news/cath.jpg",
       paper: "https://doi.org/10.1016/j.compbiomed.2026.111684" }
   ];
 
   function renderCertificates() {
     return "<h2>🏅 Certificates &amp; Patents</h2>" +
-      "<h3>💡 Provisional Patent</h3>" +
+      "<h3>💡 Patent</h3>" +
       patents.map(function (p) {
         return '<div class="cols cols--medium patent-card">' +
           '<div><img src="' + esc(p.image) + '" alt="Dual-lumen microcatheter" loading="lazy"></div>' +
           "<div><span class=\"pub-badge\">" + esc(p.kind) + "</span>" +
             "<h4>" + esc(p.title) + "</h4>" +
-            (p.number ? '<p class="patent-card__num">Application No. <strong>' + esc(p.number) + "</strong></p>" : "") +
+            (p.number ? '<p class="patent-card__num">Int. Pat. App. No. <strong>' + esc(p.number) + "</strong>" + (p.filed ? ", filed " + esc(p.filed) : "") + "</p>" : "") +
             (p.paper ? '<a class="news-link-btn" href="' + esc(p.paper) + '" target="_blank" rel="noopener">🔗 Related publication</a>' : "") +
           "</div></div>";
       }).join("") +
@@ -387,6 +386,9 @@
      news.py
      ========================================================================== */
   var newsItems = [
+    { date: "November 2026", tag: "Conference", title: "APS-DFD 2026 Conference Presentation 🎤",
+      body: "Presented our research on the dual-lumen microcatheter design for embolization at the 79th Annual Meeting of the APS Division of Fluid Dynamics in Orlando, FL.",
+      image: "assets/news/APS_2026.jpg", link: "" },
     { date: "October 2026", tag: "Certificate", title: "NVIDIA Certificate in Agentic AI 🏅",
       body: "Earned the NVIDIA Certificate of Competency for *Building Agentic AI Applications with Large Language Models*.",
       image: "assets/news/nvidia_cert.jpg", link: "https://learn.nvidia.com/certificates?id=gvxXCAY3SemlyRwwNSzEEw" },
